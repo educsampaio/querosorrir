@@ -1,65 +1,81 @@
-import Image from "next/image";
+import Image from 'next/image'
+
+import whatsappLogo from '@/assets/whatsapp.svg'
+import instagramLogo from '@/assets/instagram.svg'
+import pinIcon from '@/assets/pin-icon.svg'
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <main className="max-w-106 min-h-dvh px-5 w-full mx-auto space-y-10 flex flex-col justify-center">
+      <header className="flex flex-col gap-6 items-center">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/logo-querosorrir.jpg"
+          alt="Quero sorrir logo"
+          width={128}
+          height={128}
           priority
+          className="size-30 sm:size-32"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+        <div className="flex flex-col items-center gap-1 text-center">
+          <h1 className="text-[1.75rem] sm:text-[2rem] font-semibold text-gray-950 leading-[150%]">
+            Quero Sorrir
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-sm sm:text-base text-gray-600">
+            Especialistas em saúde bucal e estética dental
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+
+      <div className="flex flex-col gap-5">
+        <div className="bg-white p-4 border border-gray-200 rounded-lg flex gap-5 items-start">
+          <div className="p-2 bg-gray-100 rounded-md">
+            <Image src={pinIcon} alt="" width={26} height={26} />
+          </div>
+          <p className="text-base sm:text-lg leading-7 text-gray-600">
+            Rua Alberto Coimbra, 330
+            <br />
+            Ao lado da Embalagens Globo
+            <br />
+            Barreiras, Bahia — 47800-175
+          </p>
         </div>
-      </main>
-    </div>
-  );
+
+        <a
+          href="https://wa.me/5577998238810"
+          target="_blank"
+          className="text-base sm:text-lg font-medium py-4.5 cursor-pointer flex items-center justify-center w-full bg-[#43CD66] rounded-lg text-[#103928] transition-colors hover:bg-[#36A856] relative"
+        >
+          <Image
+            src={whatsappLogo}
+            alt=""
+            width={24}
+            height={24}
+            className="absolute left-6"
+          />
+          Agende pelo WhatApp
+        </a>
+
+        <a
+          href="https://www.instagram.com/querosorrirodontologia_brrs/"
+          target="_blank"
+          className="text-base sm:text-lg font-medium py-4.5 cursor-pointer flex items-center justify-center w-full bg-[#4A5DF9] rounded-lg text-white transition-colors hover:bg-[#4150F7] relative"
+        >
+          <Image
+            src={instagramLogo}
+            alt=""
+            width={24}
+            height={24}
+            className="absolute left-6"
+          />
+          Siga no Instagram
+        </a>
+      </div>
+
+      <footer className="flex justify-center text-center">
+        <p className="text-sm sm:text-base text-gray-600 font-medium text-center">
+          CNPJ 32.741.950/0001-63
+        </p>
+      </footer>
+    </main>
+  )
 }
